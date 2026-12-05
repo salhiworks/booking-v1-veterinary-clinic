@@ -126,32 +126,32 @@ export default function Appointments() {
       ) : (
         <>
           {/* Wide screens: a readable table. */}
-          <div className="panel hidden overflow-hidden xl:block">
+          <div className="panel hidden overflow-x-auto lg:block">
             <table className="w-full text-left text-[15px]">
               <caption className="sr-only">Appointments</caption>
               <thead className="bg-band text-[13px] uppercase tracking-[0.08em] text-ink-muted">
                 <tr>
-                  <th scope="col" className="px-4 py-3 font-bold">Client</th>
-                  <th scope="col" className="px-4 py-3 font-bold">Visit</th>
-                  <th scope="col" className="px-4 py-3 font-bold">When</th>
-                  <th scope="col" className="px-4 py-3 font-bold">Status</th>
-                  <th scope="col" className="px-4 py-3 text-right font-bold">Actions</th>
+                  <th scope="col" className="px-3 py-3 xl:px-4 font-bold">Client</th>
+                  <th scope="col" className="px-3 py-3 xl:px-4 font-bold">Visit</th>
+                  <th scope="col" className="px-3 py-3 xl:px-4 font-bold">When</th>
+                  <th scope="col" className="px-3 py-3 xl:px-4 font-bold">Status</th>
+                  <th scope="col" className="px-3 py-3 xl:px-4 text-right font-bold">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
                 {visible.map((r) => (
                   <tr key={r.id} className="align-top">
-                    <td className="px-4 py-3.5">
+                    <td className="px-3 py-3.5 xl:px-4">
                       <button type="button" onClick={() => setOpenId(r.id)} className="text-left font-bold text-ink underline-offset-4 hover:text-accent hover:underline">
                         {r.full_name}
                       </button>
-                      <p className="text-[14px] text-ink-muted">{r.email}</p>
-                      <p className="tnum text-[14px] text-ink-muted">{r.phone}</p>
+                      <p className="hidden text-[14px] text-ink-muted [overflow-wrap:anywhere] xl:block">{r.email}</p>
+                      <p className="tnum hidden text-[14px] text-ink-muted xl:block">{r.phone}</p>
                       {r.notes && <p className="mt-1 line-clamp-2 max-w-xs text-[14px] italic text-ink-muted">“{r.notes}”</p>}
                     </td>
-                    <td className="px-4 py-3.5">{r.services?.name ?? 'Service removed'}</td>
-                    <td className="tnum px-4 py-3.5">
-                      <p className={`whitespace-nowrap ${r.appointment_date === todayKey ? 'font-bold text-accent' : ''}`}>
+                    <td className="px-3 py-3.5 xl:px-4">{r.services?.name ?? 'Service removed'}</td>
+                    <td className="tnum px-3 py-3.5 xl:px-4">
+                      <p className={`xl:whitespace-nowrap ${r.appointment_date === todayKey ? 'font-bold text-accent' : ''}`}>
                         {r.appointment_date === todayKey ? 'Today' : formatDateKey(r.appointment_date, 'withYear')}
                       </p>
                       <p className="text-[14px] text-ink-muted">
@@ -159,10 +159,10 @@ export default function Appointments() {
                         <span className="whitespace-nowrap">{formatDbTime(r.end_time)}</span>
                       </p>
                     </td>
-                    <td className="px-4 py-3.5">
+                    <td className="px-3 py-3.5 xl:px-4">
                       <StatusBadge status={r.status} />
                     </td>
-                    <td className="px-4 py-3.5">
+                    <td className="px-3 py-3.5 xl:px-4">
                       <RowActions row={r} busy={busyId === r.id} onChange={change} onCancel={setCancelId} onOpen={setOpenId} />
                     </td>
                   </tr>
@@ -171,8 +171,8 @@ export default function Appointments() {
             </table>
           </div>
 
-          {/* Phones, tablets and narrow desktops: stacked cards. */}
-          <ul className="space-y-3 xl:hidden">
+          {/* Phones and tablets: stacked cards. */}
+          <ul className="space-y-3 lg:hidden">
             {visible.map((r) => (
               <li key={r.id} className="panel p-4">
                 <div className="flex items-start justify-between gap-3">
