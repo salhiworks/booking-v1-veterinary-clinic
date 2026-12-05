@@ -57,6 +57,9 @@ export function Booking() {
   const [receipt, setReceipt] = useState<Receipt | null>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const moveFocus = useRef(false)
+  const cardRef = useRef<HTMLDivElement>(null)
+  /** True when the step change came from a "Book" intent, which already scrolls #book into view. */
+  const intentScroll = useRef(false)
 
   const service = services.find((s) => s.id === serviceId) ?? null
 
@@ -111,20 +114,36 @@ export function Booking() {
       setStep(serviceId ? step : 1)
     }
     moveFocus.current = true
+    intentScroll.current = true
     // Only react to a new request.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [intent?.nonce])
 
-  // Move focus to the new step's heading so keyboard and screen-reader users follow along.
+  // After a user action changes the step, bring the step card into view (below the sticky header)
+  // and move focus to the new step's heading so keyboard and screen-reader users follow along.
+  // Never on the first render: moveFocus is only set by user actions.
   useEffect(() => {
     if (moveFocus.current) {
       moveFocus.current = false
-      headingRef.current?.focus({ preventScroll: true })
+      const card = cardRef.current
+      const heading = headingRef.current
+      const scrolled = intentScroll.current
+      intentScroll.current = false
+      if (card && heading && !scrolled) {
+        const top = heading.getBoundingClientRect().top
+        const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0
+        if (top < headerBottom + 8 || top > window.innerHeight * 0.6) {
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          card.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' })
+        }
+      }
+      heading?.focus({ preventScroll: true })
     }
   }, [step])
 
   const go = (s: Step) => {
     moveFocus.current = true
+    intentScroll.current = false
     setStep(s)
   }
 
@@ -247,7 +266,7 @@ export function Booking() {
           </div>
         ) : (
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="min-w-0 border border-ink bg-paper p-5 sm:p-8 lg:col-span-8">
+            <div ref={cardRef} className="min-w-0 scroll-mt-32 border border-ink bg-paper p-5 sm:p-8 lg:col-span-8">
               {step !== 'done' && (
                 <ol className={`mb-8 grid gap-2 sm:grid-cols-3 ${STEP_COLS[step]}`} aria-label="Booking steps">
                   {STEPS.map(({ n, label }) => {
@@ -526,7 +545,16 @@ export function Booking() {
 
             <aside className="hidden lg:col-span-4 lg:block" aria-label="Your appointment">
               <div className="sticky top-36">
-                <Summary service={step === 'done' ? null : service} day={day} slot={slot} price={price} />
+                {step === 'done' && receipt ? (
+                  <Summary
+                    service={receipt.service}
+                    day={receipt.date}
+                    slot={receipt}
+                    price={formatPrice(receipt.service.price)}
+                  />
+                ) : (
+                  <Summary service={step === 'done' ? null : service} day={day} slot={slot} price={price} />
+                )}
                 {clinicPhone && (
                   <p className="mt-5 px-1 text-[15px] text-ink-muted">
                     Prefer to talk to someone?{' '}
@@ -552,7 +580,7 @@ function EmergencyLine({ phone, className = '' }: { phone: string; className?: s
       {COPY.emergency}
       {phone ? (
         <>
-          {' '}or call{' '}
+          {' '}or call the clinic at{' '}
           <a href={telHref(phone)} className="tnum link whitespace-nowrap">
             {phone}
           </a>
@@ -672,7 +700,7 @@ function Summary({
 }: {
   service: Service | null
   day: string | null
-  slot: Slot | null
+  slot: Pick<Slot, 'start' | 'end'> | null
   price: string | null
   compact?: boolean
 }) {

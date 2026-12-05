@@ -134,10 +134,18 @@ export function useClinic() {
   return ctx
 }
 
-/** Routine visits first (the wellness exam, then a new pet visit), then everything else in the owner's order. */
+/**
+ * Routine visits first, always in the same order: the wellness exam, a new pet visit, then
+ * vaccinations. Everything else keeps the database order (the sort is stable).
+ */
+const ROUTINE_ORDER: RegExp[] = [/wellness/i, /new (pet|patient|client)|first visit/i, /vaccin/i]
+
 export function sortServices(list: Service[]): Service[] {
-  const routine = (s: Service) => (/wellness/i.test(s.name) ? 0 : /new (pet|patient|client)|first visit/i.test(s.name) ? 1 : 2)
-  return [...list].sort((a, b) => routine(a) - routine(b))
+  const rank = (s: Service) => {
+    const i = ROUTINE_ORDER.findIndex((re) => re.test(s.name))
+    return i === -1 ? ROUTINE_ORDER.length : i
+  }
+  return [...list].sort((a, b) => rank(a) - rank(b))
 }
 
 /** The pieces of the clinic's identity, with honest fallbacks (nothing invented). */

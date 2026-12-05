@@ -41,6 +41,17 @@ export function openNow(hours: BusinessHours[], blocked: BlockedDate[], timeZone
   return { open: false, headline: 'Closed now', detail: 'No opening hours in the next two weeks' }
 }
 
+/**
+ * Today's opening hours on the clinic's clock: "8:00 AM – 6:00 PM", or "Closed today" on a closed
+ * or blocked day. Null until the data is known.
+ */
+export function hoursToday(hours: BusinessHours[], blocked: BlockedDate[], timeZone: string | null): string | null {
+  if (!timeZone || !hours.length) return null
+  const today = businessToday(timeZone)
+  const h = isBlocked(today, blocked) ? null : hoursFor(today, hours)
+  return h ? `${formatDbTime(h.start_time)} – ${formatDbTime(h.end_time)}` : 'Closed today'
+}
+
 /** Today's opening hours on the clinic's clock, in words. Null until the data is known. */
 export function todayStatus(hours: BusinessHours[], blocked: BlockedDate[], timeZone: string | null): string | null {
   const s = openNow(hours, blocked, timeZone)

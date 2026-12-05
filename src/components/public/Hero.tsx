@@ -4,7 +4,7 @@ import { useClinic, useClinicIdentity } from '@/hooks/useClinic'
 import { useBookingIntent } from '@/hooks/useBookingIntent'
 import { images } from '@/data/images'
 import { mapsHref, telHref } from '@/lib/links'
-import { openNow } from '@/lib/openStatus'
+import { hoursToday } from '@/lib/openStatus'
 import { COPY } from '@/config'
 
 /**
@@ -16,7 +16,7 @@ export function Hero() {
   const { setup, hours, blocked, timeZone } = useClinic()
   const { address, phone } = useClinicIdentity()
   const { requestBooking } = useBookingIntent()
-  const status = setup === 'ready' ? openNow(hours, blocked, timeZone) : null
+  const today = setup === 'ready' ? hoursToday(hours, blocked, timeZone) : null
   const loading = setup === 'loading'
 
   return (
@@ -36,7 +36,7 @@ export function Hero() {
           </picture>
 
           {/* The pinned notice. */}
-          <div className="on-primary relative border border-ink bg-primary px-5 pb-7 pt-6 text-ink sm:mx-6 sm:-mt-20 sm:px-8 sm:pb-9 sm:pt-8 lg:absolute lg:-bottom-16 lg:left-0 lg:mx-0 lg:mt-0 lg:w-[min(34rem,43%)] lg:px-10 lg:pb-10 lg:pt-9">
+          <div className="on-primary relative border border-ink bg-primary px-5 pb-7 pt-6 text-ink sm:mx-6 sm:-mt-8 sm:px-8 sm:pb-9 sm:pt-8 lg:absolute lg:-bottom-16 lg:left-0 lg:mx-0 lg:mt-0 lg:w-[min(34rem,43%)] lg:px-10 lg:pb-10 lg:pt-9">
             <p className="text-[13px] font-bold uppercase tracking-[0.14em]">{COPY.heroEyebrow}</p>
             <h1
               id="hero-title"
@@ -44,7 +44,7 @@ export function Hero() {
             >
               {COPY.heroTitle}
             </h1>
-            <p className="mt-4 max-w-[30rem] text-[17px] leading-relaxed sm:text-[18px]">{COPY.heroLine}</p>
+            <p className="mt-4 max-w-[30rem] text-[17px] leading-relaxed [text-wrap:pretty] sm:text-[18px]">{COPY.heroLine}</p>
             <button
               type="button"
               onClick={() => requestBooking({})}
@@ -58,19 +58,15 @@ export function Hero() {
 
         {/* Three plain facts beside the notice, all from the database. */}
         <dl className="grid grid-cols-1 border-b border-ink/15 sm:mx-6 sm:grid-cols-3 lg:mx-0 lg:min-h-[4rem] lg:border-0 lg:pl-[calc(min(34rem,43%)+2.5rem)] lg:pt-5">
-          <Fact label="Today" loading={loading}>
-            {status ? (
-              <>
-                <span className="font-bold">{status.headline}</span>
-                <span className="tnum block text-[15px] text-ink-muted">{status.detail}</span>
-              </>
-            ) : null}
+          {/* Open/closed right now lives in the top bar and the hours board; here, just today's hours. */}
+          <Fact label="Hours today" loading={loading}>
+            {today ? <span className="tnum font-bold">{today}</span> : null}
           </Fact>
           <Fact label="Address" loading={loading}>
             {address ? (
               <>
                 <span className="block">{address}</span>
-                <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="link inline-flex min-h-[32px] items-center gap-1 text-[15px]">
+                <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="link inline-flex min-h-[44px] items-center gap-1 text-[15px] lg:min-h-[32px]">
                   <MapPin size={15} aria-hidden="true" />
                   Directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
                 </a>
@@ -79,7 +75,7 @@ export function Hero() {
           </Fact>
           <Fact label="Phone" loading={loading}>
             {phone ? (
-              <a href={telHref(phone)} className="tnum inline-flex min-h-[32px] items-center gap-1.5 font-bold text-ink underline-offset-4 hover:underline">
+              <a href={telHref(phone)} className="tnum inline-flex min-h-[44px] items-center gap-1.5 font-bold text-ink underline-offset-4 hover:underline lg:min-h-[32px]">
                 <Phone size={15} aria-hidden="true" className="text-accent" />
                 {phone}
               </a>

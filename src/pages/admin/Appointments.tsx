@@ -60,14 +60,14 @@ export default function Appointments() {
       <PageHeader title="Appointments" description="New requests arrive as pending. Only your action confirms one." />
 
       <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex gap-1 rounded-full bg-band p-1" role="group" aria-label="Show">
+        <div className="flex gap-1 rounded-md bg-band p-1" role="group" aria-label="Show">
           {(['upcoming', 'past', 'all'] as When[]).map((w) => (
             <button
               key={w}
               type="button"
               aria-pressed={when === w}
               onClick={() => setWhen(w)}
-              className={`min-h-[40px] flex-1 rounded-full px-4 text-[14px] capitalize transition-colors lg:flex-none ${
+              className={`min-h-[40px] flex-1 rounded px-4 text-[14px] capitalize transition-colors lg:flex-none ${
                 when === w ? 'bg-white font-bold text-ink shadow-soft' : 'text-ink-muted hover:text-ink'
               }`}
             >
@@ -98,12 +98,12 @@ export default function Appointments() {
             type="button"
             aria-pressed={status === s}
             onClick={() => setStatusFilter(s)}
-            className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full border px-4 text-[14px] transition-colors ${
+            className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-md border px-4 text-[14px] transition-colors ${
               status === s ? 'border-ink bg-primary text-ink' : 'border-line bg-white text-ink hover:border-ink'
             }`}
           >
             {s === 'all' ? 'All' : STATUS_LABEL(s)}
-            <span className={`tnum rounded-full px-1.5 text-[12px] ${status === s ? 'bg-ink text-page' : 'bg-band text-ink-muted'}`}>{counts[s]}</span>
+            <span className={`tnum rounded-sm px-1.5 text-[12px] ${status === s ? 'bg-ink text-page' : 'bg-band text-ink-muted'}`}>{counts[s]}</span>
           </button>
         ))}
       </div>
@@ -126,7 +126,7 @@ export default function Appointments() {
       ) : (
         <>
           {/* Wide screens: a readable table. */}
-          <div className="panel hidden overflow-hidden lg:block">
+          <div className="panel hidden overflow-hidden xl:block">
             <table className="w-full text-left text-[15px]">
               <caption className="sr-only">Appointments</caption>
               <thead className="bg-band text-[13px] uppercase tracking-[0.08em] text-ink-muted">
@@ -151,11 +151,12 @@ export default function Appointments() {
                     </td>
                     <td className="px-4 py-3.5">{r.services?.name ?? 'Service removed'}</td>
                     <td className="tnum px-4 py-3.5">
-                      <p className={r.appointment_date === todayKey ? 'font-bold text-accent' : ''}>
+                      <p className={`whitespace-nowrap ${r.appointment_date === todayKey ? 'font-bold text-accent' : ''}`}>
                         {r.appointment_date === todayKey ? 'Today' : formatDateKey(r.appointment_date, 'withYear')}
                       </p>
                       <p className="text-[14px] text-ink-muted">
-                        {formatDbTime(r.start_time)} – {formatDbTime(r.end_time)}
+                        <span className="whitespace-nowrap">{formatDbTime(r.start_time)} –</span>{' '}
+                        <span className="whitespace-nowrap">{formatDbTime(r.end_time)}</span>
                       </p>
                     </td>
                     <td className="px-4 py-3.5">
@@ -170,8 +171,8 @@ export default function Appointments() {
             </table>
           </div>
 
-          {/* Phones and tablets: stacked cards. */}
-          <ul className="space-y-3 lg:hidden">
+          {/* Phones, tablets and narrow desktops: stacked cards. */}
+          <ul className="space-y-3 xl:hidden">
             {visible.map((r) => (
               <li key={r.id} className="panel p-4">
                 <div className="flex items-start justify-between gap-3">
@@ -187,7 +188,8 @@ export default function Appointments() {
                   <span className={r.appointment_date === todayKey ? 'font-bold text-accent' : 'font-bold'}>
                     {r.appointment_date === todayKey ? 'Today' : formatDateKey(r.appointment_date, 'withYear')}
                   </span>{' '}
-                  · {formatDbTime(r.start_time)} – {formatDbTime(r.end_time)}
+                  · <span className="whitespace-nowrap">{formatDbTime(r.start_time)} –</span>{' '}
+                  <span className="whitespace-nowrap">{formatDbTime(r.end_time)}</span>
                 </p>
                 <div className="mt-1 flex flex-wrap gap-x-4 text-[14px]">
                   <a href={`mailto:${r.email}`} className="inline-flex min-h-[36px] items-center gap-1.5 break-all text-accent">
@@ -197,7 +199,7 @@ export default function Appointments() {
                     <Phone size={14} aria-hidden="true" /> {r.phone}
                   </a>
                 </div>
-                {r.notes && <p className="mt-2 rounded-lg bg-band px-3 py-2 text-[14px] text-ink-muted">“{r.notes}”</p>}
+                {r.notes && <p className="mt-2 rounded-md bg-band px-3 py-2 text-[14px] text-ink-muted">“{r.notes}”</p>}
                 <div className="mt-3 border-t border-line pt-3">
                   <RowActions row={r} busy={busyId === r.id} onChange={change} onCancel={setCancelId} onOpen={setOpenId} stretch />
                 </div>

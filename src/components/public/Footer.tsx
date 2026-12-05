@@ -49,7 +49,7 @@ export function Footer() {
             <p className="mt-3 text-[15px] leading-relaxed">
               {address}
               <br />
-              <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="inline-flex min-h-[32px] items-center font-bold text-page underline underline-offset-4">
+              <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center lg:min-h-[32px] font-bold text-page underline underline-offset-4">
                 Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
               </a>
             </p>
@@ -57,14 +57,14 @@ export function Footer() {
           <ul className="mt-2 space-y-1 text-[15px]">
             {phone && (
               <li>
-                <a href={telHref(phone)} className="tnum inline-flex min-h-[32px] items-center text-page underline-offset-4 hover:underline">
+                <a href={telHref(phone)} className="tnum inline-flex min-h-[44px] items-center lg:min-h-[32px] text-page underline-offset-4 hover:underline">
                   {phone}
                 </a>
               </li>
             )}
             {email && (
               <li>
-                <a href={`mailto:${email}`} className="inline-flex min-h-[32px] items-center break-all text-page underline-offset-4 hover:underline">
+                <a href={`mailto:${email}`} className="inline-flex min-h-[44px] items-center lg:min-h-[32px] break-all text-page underline-offset-4 hover:underline">
                   {email}
                 </a>
               </li>

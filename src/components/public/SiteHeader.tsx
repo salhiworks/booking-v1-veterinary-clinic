@@ -65,7 +65,7 @@ export function SiteHeader() {
       <div className="wrap flex h-[70px] items-center justify-between gap-3">
         <a href="#top" className="flex min-w-0 items-center gap-3 rounded">
           <BrandMark className="h-9 w-9 shrink-0" />
-          <span className="truncate font-display text-[19px] font-extrabold tracking-[-0.02em] sm:text-[21px]">
+          <span className="line-clamp-2 font-display text-[17px] font-extrabold leading-[1.1] tracking-[-0.02em] min-[360px]:text-[19px] sm:text-[21px]">
             {name || (setup === 'loading' ? '' : SITE.fallbackName)}
           </span>
         </a>

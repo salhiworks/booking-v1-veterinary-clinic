@@ -62,14 +62,14 @@ function Shell() {
 
   return (
     <div className="min-h-screen bg-page lg:grid lg:grid-cols-[260px_minmax(0,1fr)]">
-      <a href="#admin-main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">
+      <a href="#admin-main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">
         Skip to content
       </a>
       <aside className="hidden border-r border-line bg-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:px-4 lg:py-5">
         <div className="flex items-center gap-3 px-2 pb-6">
           <BrandMark className="h-8 w-8" />
           <div className="min-w-0">
-            <p className="truncate font-display text-[16px] font-medium">{name}</p>
+            <p className="font-display text-[16px] font-medium leading-tight [overflow-wrap:anywhere]">{name}</p>
             <p className="text-[13px] text-ink-muted">Clinic dashboard</p>
           </div>
         </div>
@@ -82,7 +82,7 @@ function Shell() {
       <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-line bg-white/95 px-4 backdrop-blur lg:hidden">
         <div className="flex min-w-0 items-center gap-2.5">
           <BrandMark className="h-8 w-8" />
-          <p className="truncate font-display text-[16px] font-medium">{name}</p>
+          <p className="line-clamp-2 font-display text-[16px] font-medium leading-tight">{name}</p>
         </div>
         <button type="button" className="btn-quiet h-11 w-11 px-0" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(true)}>
           <Menu size={22} aria-hidden="true" />

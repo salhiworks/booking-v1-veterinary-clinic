@@ -21,7 +21,8 @@ export const SITE = {
 export const COPY = {
   heroEyebrow: 'Veterinary clinic · Dogs and cats',
   heroTitle: 'Routine visits for dogs and cats, booked online.',
-  heroLine: 'Wellness exams, vaccinations and first visits. Pick a free time; the clinic confirms every request.',
+  // \u00a0 keeps "Pick a free time" together so the line never breaks after "Pick a".
+  heroLine: 'Wellness exams, vaccinations and first visits. Pick\u00a0a\u00a0free\u00a0time; the clinic confirms every request.',
   /** The "First visit with us" board: three plain notes. */
   firstVisit: [
     {

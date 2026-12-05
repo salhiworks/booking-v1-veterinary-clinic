@@ -107,7 +107,7 @@ export default function Overview() {
                         <p className="font-bold">{r.full_name}</p>
                         <p className="tnum text-[14px] text-ink-muted">
                           {r.services?.name} · {r.appointment_date === todayKey ? 'Today' : formatDateKey(r.appointment_date, 'short')},{' '}
-                          {formatDbTime(r.start_time)}
+                          <span className="whitespace-nowrap">{formatDbTime(r.start_time)}</span>
                         </p>
                       </div>
                       <button type="button" disabled={busyId === r.id} onClick={() => void confirm(r)} className="btn-primary min-h-[40px] px-4 text-[14px]">
@@ -128,13 +128,15 @@ export default function Overview() {
               ) : (
                 <ol className="mt-3 divide-y divide-line">
                   {stats.today.map((r) => (
-                    <li key={r.id} className="grid grid-cols-[84px_1fr_auto] items-center gap-3 py-3">
+                    <li key={r.id} className="grid grid-cols-[84px_1fr] items-start gap-x-3 gap-y-2 py-3 sm:grid-cols-[84px_1fr_auto] sm:items-center">
                       <span className="tnum font-display text-[15px] font-medium">{formatDbTime(r.start_time)}</span>
                       <span className="min-w-0">
-                        <span className="block truncate font-bold">{r.full_name}</span>
-                        <span className="block truncate text-[14px] text-ink-muted">{r.services?.name}</span>
+                        <span className="block font-bold [overflow-wrap:anywhere]">{r.full_name}</span>
+                        <span className="block text-[14px] text-ink-muted">{r.services?.name}</span>
                       </span>
-                      <StatusBadge status={r.status} />
+                      <span className="col-start-2 sm:col-start-auto">
+                        <StatusBadge status={r.status} />
+                      </span>
                     </li>
                   ))}
                 </ol>

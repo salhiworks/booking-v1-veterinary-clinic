@@ -88,7 +88,7 @@ export default function Services() {
                 <div className="flex flex-wrap items-center gap-2">
                   <p className={`font-display text-[17px] font-medium ${s.is_active ? 'text-ink' : 'text-ink-muted'}`}>{s.name}</p>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-[12px] font-bold ${
+                    className={`rounded-md px-2.5 py-0.5 text-[12px] font-bold ${
                       s.is_active ? 'bg-accent-soft text-accent' : 'bg-band text-ink-muted'
                     }`}
                   >

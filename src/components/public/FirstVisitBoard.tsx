@@ -130,7 +130,7 @@ export function FirstVisitBoard() {
           </div>
 
           {!loading && (address || phone || email) && (
-            <dl className="mt-6 space-y-4 text-[16px]">
+            <dl className="mt-6 space-y-2 text-[16px]">
               {address && (
                 <div className="flex gap-3">
                   <dt>
@@ -139,7 +139,7 @@ export function FirstVisitBoard() {
                   </dt>
                   <dd>
                     <p>{address}</p>
-                    <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="link mt-1 inline-flex min-h-[32px] items-center">
+                    <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="link inline-flex min-h-[44px] items-center">
                       Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
                     </a>
                   </dd>
@@ -149,10 +149,12 @@ export function FirstVisitBoard() {
                 <div className="flex gap-3">
                   <dt>
                     <span className="sr-only">Phone</span>
-                    <Phone size={19} className="mt-0.5 text-accent" aria-hidden="true" />
+                    <span className="flex h-11 items-center">
+                      <Phone size={19} className="text-accent" aria-hidden="true" />
+                    </span>
                   </dt>
                   <dd>
-                    <a href={telHref(phone)} className="tnum font-bold text-ink underline-offset-4 hover:underline">
+                    <a href={telHref(phone)} className="tnum inline-flex min-h-[44px] items-center font-bold text-ink underline-offset-4 hover:underline">
                       {phone}
                     </a>
                   </dd>
@@ -162,10 +164,12 @@ export function FirstVisitBoard() {
                 <div className="flex gap-3">
                   <dt>
                     <span className="sr-only">Email</span>
-                    <Mail size={19} className="mt-0.5 text-accent" aria-hidden="true" />
+                    <span className="flex h-11 items-center">
+                      <Mail size={19} className="text-accent" aria-hidden="true" />
+                    </span>
                   </dt>
                   <dd className="min-w-0">
-                    <a href={`mailto:${email}`} className="break-words text-ink underline-offset-4 hover:underline">
+                    <a href={`mailto:${email}`} className="inline-flex min-h-[44px] items-center break-all text-ink underline-offset-4 hover:underline">
                       {email}
                     </a>
                   </dd>

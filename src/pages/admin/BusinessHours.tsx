@@ -120,9 +120,9 @@ export default function BusinessHours() {
           {rows.map((r) => {
             const day = WEEKDAYS[r.weekday]
             return (
-              <li key={r.weekday} className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-[180px_1fr] sm:items-center sm:p-5">
+              <li key={r.weekday} className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-x-8 sm:p-5">
                 <div className="flex items-center justify-between gap-3 sm:justify-start">
-                  <span className="font-display text-[17px] font-medium" id={`bh-day-${r.weekday}`}>
+                  <span className="font-display text-[17px] font-medium sm:w-[7.5rem] sm:shrink-0" id={`bh-day-${r.weekday}`}>
                     {day}
                   </span>
                   <button
@@ -131,10 +131,10 @@ export default function BusinessHours() {
                     aria-checked={r.is_open}
                     aria-label={`Open on ${day}`}
                     onClick={() => set(r.weekday, { is_open: !r.is_open })}
-                    className="flex min-h-[44px] items-center gap-2.5 rounded-full px-1"
+                    className="flex min-h-[44px] items-center gap-2.5 rounded-md px-1"
                   >
-                    <span className={`relative h-7 w-12 rounded-full transition-colors ${r.is_open ? 'bg-primary' : 'bg-ink/35'}`} aria-hidden="true">
-                      <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${r.is_open ? 'left-6' : 'left-1'}`} />
+                    <span className={`relative h-7 w-12 rounded-md transition-colors ${r.is_open ? 'bg-primary' : 'bg-ink/35'}`} aria-hidden="true">
+                      <span className={`absolute top-1 h-5 w-5 rounded-[3px] bg-white shadow transition-all ${r.is_open ? 'left-6' : 'left-1'}`} />
                     </span>
                     <span className="w-14 text-left text-[14px] text-ink-muted" aria-hidden="true">
                       {r.is_open ? 'Open' : 'Closed'}
