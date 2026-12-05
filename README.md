@@ -1,24 +1,31 @@
-# Dental Clinic Booking Website
+# Veterinary Clinic Booking Website
 
-A calm, modern dental clinic website with real online booking and a secure clinic dashboard.
-React + TypeScript + Vite, with Supabase for the database and sign-in.
+A warm, practical veterinary clinic website with real online booking for routine visits and a
+secure clinic dashboard. React + TypeScript + Vite, with Supabase for the database and sign-in.
 
-- **For patients:** services with length and price, today's hours, the next free time, and a
-  three-step booking form (visit → date and time → details). Requests are saved as **pending**
-  until the clinic confirms them.
+- **For pet owners:** services with length and price, today's hours and whether the clinic is
+  open now, what to bring to a first visit, and a three-step booking form (visit → date and time →
+  details). Requests are saved as **pending** until the clinic confirms them.
 - **For the clinic:** an overview, appointments (confirm, complete, cancel, reschedule), services,
   business hours, blocked dates and clinic settings, including the time zone.
 
 The step-by-step guide for this template is
-[Build a Dental Clinic Booking Website with Claude Code](https://profitstudio.app/video/build-dental-clinic-booking-website-ai-claude-code).
+[Build a Veterinary Clinic Booking Website with Claude Code](https://profitstudio.app/video/veterinary-clinic-booking-website-claude-code).
+
+## Not for emergencies
+
+Online booking is for routine visits only (wellness exams, vaccinations, first visits and other
+planned care). The site says so next to the booking form and in the hours panel, and points
+people to an emergency vet or the clinic's phone number. Keep that message if you change the copy:
+it lives in `COPY.emergency` in `src/config.ts`.
 
 ## 1. Set up Supabase
 
 1. Create a Supabase project.
 2. Create your admin user in **Authentication → Users** (email and password), and copy its **User ID**.
-3. Open the **SQL Editor** and run the guide's **Full Setup SQL** for the Dental Clinic, with your
-   User ID in place of `PASTE_YOUR_AUTH_USER_ID_HERE`. It creates the tables, the starter services
-   and hours, the security rules and the booking rules.
+3. Open the **SQL Editor** and run the guide's **Full Setup SQL** for the Veterinary Clinic, with
+   your User ID in place of `PASTE_YOUR_AUTH_USER_ID_HERE`. It creates the tables, the starter
+   services and hours, the security rules and the booking rules.
 4. In **Authentication → Sign In / Providers**, turn off **Allow new users to sign up**.
 
 Run the Full Setup SQL on a **new, empty** project only.
@@ -72,23 +79,27 @@ The database is the source of truth; the website follows the same rules.
 
 | What | Where |
 | --- | --- |
-| Clinic name, phone, email, address, time zone, slot interval, notice | Dashboard → **Clinic settings** |
+| Clinic name, phone, email, address, time zone, slot interval, notice | Dashboard → **Clinic settings** (stored in `clinic_settings`: `clinic_name`, `clinic_phone`, `clinic_email`, `clinic_address`, `time_zone`, `slot_interval_minutes`, `booking_notice_hours`) |
 | Services, prices, lengths | Dashboard → **Services** |
 | Opening hours and closed days | Dashboard → **Business hours** and **Blocked dates** |
 | Photos | `public/images` and `src/data/images.ts` |
 | Colors and fonts | `tailwind.config.js` and `index.html` |
+| Hero text, first-visit notes, emergency message | `COPY` in `src/config.ts` |
 | Currency, locale, how many days can be booked | `src/config.ts` |
-| Page copy | `src/components/public/*` |
+| Other page copy | `src/components/public/*` |
 
-Keep the copy honest: don't add reviews, ratings, awards, credentials or statistics you can't
-back up.
+The dashboard calls the business name field **Clinic name**, and the people who book **clients**.
+
+Keep the copy honest: don't add reviews, ratings, awards, credentials, accreditations or
+statistics you can't back up, and don't promise treatments or outcomes.
 
 ## Privacy
 
-The booking form collects a name, an email address, a phone number and an optional message, and
-asks patients not to include medical details. Nothing in this project makes a website compliant
-with health-privacy laws (such as HIPAA or GDPR) on its own. If you handle patient information,
-check what your practice needs, including Supabase's own terms.
+The booking form collects a name, an email address, a phone number and an optional message. It
+invites the pet's name, species and age, and asks clients not to include medical history: the
+clinic goes over that at the visit. Nothing in this project makes a website compliant with
+privacy laws (such as GDPR or state privacy laws) on its own. If you store client or patient
+records, check what your clinic needs, including Supabase's own terms.
 
 ## Troubleshooting
 
@@ -116,13 +127,8 @@ values. Add both environment variables in your hosting settings and redeploy.
 All photos are used under the [Unsplash License](https://unsplash.com/license) (free for commercial
 use). Thank you to the photographers:
 
-- Hero: [Harold Hisona](https://unsplash.com/photos/dentist-talking-to-patient-in-a-modern-dental-office-Bg81yWKZlMg)
-- Treatment room: [Kari Bjorn Photography](https://unsplash.com/photos/a-dental-room-with-a-desk-and-chairs-Fdku_oMrDvk)
-- Checkup: [Jonathan Borba](https://unsplash.com/photos/dentist-examining-dental-x-ray-scans-v_2FRXEba94)
-- Cleaning: [Benyamin Bohlouli](https://unsplash.com/photos/modern-dental-office-with-chair-and-equipment-e7MJLM5VGjY)
-- Whitening: [Vitaly Gariev](https://unsplash.com/photos/a-woman-with-glasses-smiles-in-front-of-a-building-r1sVDjf_Hxg)
-- Filling: [Ozkan Guner](https://unsplash.com/photos/a-dentist-chair-in-a-room-with-a-painting-on-the-wall-aFqSRokmw2E)
-- Emergency: [Katarzyna Zygnerska](https://unsplash.com/photos/a-white-dental-chair-in-a-room-with-a-window-44jaETSVX2I)
-- Cosmetic: [Harold Hisona](https://unsplash.com/photos/dentist-demonstrating-dental-implant-on-model-LOgBp87WzIk)
+- Hero: [Alexander Mass](https://unsplash.com/photos/veterinarian-examines-a-black-dachshunds-teeth-yme-xntjSKY)
+- First visit, dog: [Ben Moreland](https://unsplash.com/photos/a-white-dog-standing-next-to-a-person-3mqJ8kymVJU)
+- First visit, cat: [Werzk Luuuuuuu](https://unsplash.com/photos/person-holding-silver-tabby-cat-tDlo2ZPlQlU)
 
 The people in the photos are not staff of any clinic using this template.

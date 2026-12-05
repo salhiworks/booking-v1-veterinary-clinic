@@ -19,7 +19,7 @@ type Step = 1 | 2 | 3 | 'done'
 const STEPS: { n: 1 | 2 | 3; label: string }[] = [
   { n: 1, label: 'Visit' },
   { n: 2, label: 'Date & time' },
-  { n: 3, label: 'Your details' },
+  { n: 3, label: 'Details' },
 ]
 
 const EMPTY: ClientDetails = { full_name: '', email: '', phone: '', notes: '' }
@@ -212,7 +212,7 @@ export function Booking() {
               Three short steps. Your request stays pending until the clinic confirms it.
             </p>
           </div>
-          <EmergencyLine phone={clinicPhone} className="lg:col-span-5" />
+          <EmergencyLine phone={clinicPhone} className="hidden lg:col-span-5 lg:block" />
         </div>
 
         {setup === 'loading' ? (
@@ -464,7 +464,7 @@ export function Booking() {
                     <div className="mt-6 lg:hidden">
                       <Summary service={service} day={day} slot={slot} price={price} compact />
                     </div>
-                    <EmergencyLine phone={clinicPhone} className="mt-6" />
+                    <EmergencyLine phone={clinicPhone} className="mt-6 lg:hidden" />
                     <div className="mt-8 flex flex-col-reverse gap-3 border-t border-ink/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
                       <button type="button" onClick={() => go(2)} className="btn-quiet self-start">
                         <ArrowLeft size={17} aria-hidden="true" /> Change time

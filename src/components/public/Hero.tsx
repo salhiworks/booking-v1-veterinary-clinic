@@ -36,11 +36,7 @@ export function Hero() {
           </picture>
 
           {/* The pinned notice. */}
-          <div className="on-primary relative border border-ink bg-primary px-5 pb-7 pt-6 text-ink sm:mx-6 sm:-mt-20 sm:px-8 sm:pb-9 sm:pt-8 lg:absolute lg:-bottom-16 lg:left-0 lg:mx-0 lg:mt-0 lg:w-[min(36rem,47%)] lg:px-10 lg:pb-10 lg:pt-9">
-            <span
-              aria-hidden="true"
-              className="absolute right-4 top-4 h-3.5 w-3.5 rounded-full border-[3px] border-ink bg-page sm:right-5 sm:top-5"
-            />
+          <div className="on-primary relative border border-ink bg-primary px-5 pb-7 pt-6 text-ink sm:mx-6 sm:-mt-20 sm:px-8 sm:pb-9 sm:pt-8 lg:absolute lg:-bottom-16 lg:left-0 lg:mx-0 lg:mt-0 lg:w-[min(34rem,43%)] lg:px-10 lg:pb-10 lg:pt-9">
             <p className="text-[13px] font-bold uppercase tracking-[0.14em]">{COPY.heroEyebrow}</p>
             <h1
               id="hero-title"
@@ -61,7 +57,7 @@ export function Hero() {
         </div>
 
         {/* Three plain facts beside the notice, all from the database. */}
-        <dl className="grid grid-cols-1 border-b border-ink/15 sm:mx-6 sm:grid-cols-3 lg:mx-0 lg:min-h-[4rem] lg:border-0 lg:pl-[calc(min(36rem,47%)+2.5rem)] lg:pt-5">
+        <dl className="grid grid-cols-1 border-b border-ink/15 sm:mx-6 sm:grid-cols-3 lg:mx-0 lg:min-h-[4rem] lg:border-0 lg:pl-[calc(min(34rem,43%)+2.5rem)] lg:pt-5">
           <Fact label="Today" loading={loading}>
             {status ? (
               <>

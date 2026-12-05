@@ -1,7 +1,10 @@
 import type { BlockedDate, BusinessHours } from '@/types/database'
 import { businessNow, businessToday, dateKey } from './businessTime'
 import { hoursFor, isBlocked } from './availability'
-import { formatDbTime, toMinutes, WEEKDAYS } from './time'
+import { formatDbTime as formatTime, toMinutes, WEEKDAYS } from './time'
+
+/** A stored time with a no-break space, so "8:00 AM" never splits across lines. */
+const formatDbTime = (t: string | null | undefined) => formatTime(t).replace(/\s/g, '\u00a0')
 
 export interface OpenNow {
   open: boolean

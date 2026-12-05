@@ -53,7 +53,7 @@ export function FirstVisitBoard() {
                 width={900}
                 height={600}
                 loading="lazy"
-                className="aspect-[3/2] w-full rounded-md border border-ink/20 bg-page object-cover"
+                className="aspect-[3/2] w-full rounded-md border border-ink/20 bg-page object-cover lg:aspect-[4/3]"
               />
             ))}
           </div>
