@@ -1,31 +1,24 @@
 import { useEffect, useId, useState } from 'react'
-import { Clock, Menu, Phone, X } from 'lucide-react'
+import { Menu, Phone, X } from 'lucide-react'
 import { useClinic, useClinicIdentity } from '@/hooks/useClinic'
-import { todayStatus } from '@/lib/openStatus'
+import { openNow } from '@/lib/openStatus'
 import { telHref } from '@/lib/links'
 import { SITE } from '@/config'
 import { BrandMark } from './BrandMark'
 
 const LINKS = [
   { href: '#services', label: 'Services' },
-  { href: '#visit', label: 'Your visit' },
-  { href: '#location', label: 'Hours & location' },
+  { href: '#first-visit', label: 'First visit' },
+  { href: '#location', label: 'Hours' },
+  { href: '#book', label: 'Booking' },
 ]
 
 export function SiteHeader() {
   const { setup, hours, blocked, timeZone } = useClinic()
   const { name, phone } = useClinicIdentity()
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const menuId = useId()
-  const status = setup === 'ready' ? todayStatus(hours, blocked, timeZone) : null
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  const status = setup === 'ready' ? openNow(hours, blocked, timeZone) : null
 
   useEffect(() => {
     if (!open) return
@@ -37,32 +30,42 @@ export function SiteHeader() {
   }, [open])
 
   return (
-    <header
-      className={`sticky top-0 z-30 bg-page/95 backdrop-blur transition-shadow ${scrolled ? 'shadow-[0_1px_0_#D6E3EC]' : ''}`}
-    >
-      {/* Today's hours and the phone number: the two things patients look for first. */}
-      <div className="border-b border-line/70 bg-band">
-        <div className="wrap flex min-h-[36px] items-center justify-between gap-4 text-[14px] text-ink-muted">
-          <p className="flex min-w-0 items-center gap-2">
-            <Clock size={15} aria-hidden="true" className="shrink-0 text-clinic" />
-            <span className="tnum truncate">{status ?? ' '}</span>
+    <header className="sticky top-0 z-30 border-b border-ink/15 bg-page">
+      {/* Open or closed right now, and the phone number: what a client looks for first. */}
+      <div className="on-dark bg-ink text-page">
+        <div className="wrap flex min-h-[38px] items-center justify-between gap-4 text-[14px]">
+          <p className="flex min-w-0 items-center gap-2.5">
+            {status ? (
+              <>
+                <span
+                  aria-hidden="true"
+                  className={`h-2.5 w-2.5 shrink-0 ${status.open ? 'bg-primary' : 'border border-page/70'}`}
+                />
+                <span className="truncate">
+                  <span className="font-bold">{status.headline}</span>
+                  <span className="tnum text-page/80"> · {status.detail}</span>
+                </span>
+              </>
+            ) : (
+              <span aria-hidden="true">&nbsp;</span>
+            )}
           </p>
           {phone && (
             <a
               href={telHref(phone)}
-              className="hidden shrink-0 items-center gap-1.5 font-bold text-ink hover:text-clinic sm:inline-flex"
+              className="hidden shrink-0 items-center gap-1.5 font-bold text-page underline-offset-4 hover:underline sm:inline-flex"
             >
-              <Phone size={14} aria-hidden="true" className="text-clinic" />
+              <Phone size={14} aria-hidden="true" className="text-primary" />
               <span className="tnum">{phone}</span>
             </a>
           )}
         </div>
       </div>
 
-      <div className="wrap flex h-[68px] items-center justify-between gap-3">
-        <a href="#top" className="flex min-w-0 items-center gap-3 rounded-lg">
-          <BrandMark />
-          <span className="truncate font-display text-[18px] font-medium tracking-tight sm:text-[19px]">
+      <div className="wrap flex h-[70px] items-center justify-between gap-3">
+        <a href="#top" className="flex min-w-0 items-center gap-3 rounded">
+          <BrandMark className="h-9 w-9 shrink-0" />
+          <span className="truncate font-display text-[19px] font-extrabold tracking-[-0.02em] sm:text-[21px]">
             {name || (setup === 'loading' ? '' : SITE.fallbackName)}
           </span>
         </a>
@@ -72,13 +75,13 @@ export function SiteHeader() {
             <a
               key={l.href}
               href={l.href}
-              className="rounded-full px-3.5 py-2 text-[15px] text-ink-muted transition-colors hover:bg-band hover:text-ink"
+              className="rounded px-3 py-2 text-[15px] font-semibold text-ink-muted underline-offset-[6px] transition-colors duration-150 hover:text-ink hover:underline"
             >
               {l.label}
             </a>
           ))}
-          <a href="#book" className="btn-primary ml-3">
-            Book your appointment
+          <a href="#book" className="btn-primary ml-4">
+            Book an appointment
           </a>
         </nav>
 
@@ -93,7 +96,7 @@ export function SiteHeader() {
           </a>
           <button
             type="button"
-            className="btn-quiet h-11 w-11 px-0"
+            className="btn-quiet h-11 w-11 px-0 text-ink"
             aria-expanded={open}
             aria-controls={menuId}
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -104,20 +107,20 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div id={menuId} hidden={!open} className="border-t border-line bg-page lg:hidden">
+      <div id={menuId} hidden={!open} className="border-t border-ink/15 bg-page lg:hidden">
         <nav aria-label="Mobile" className="wrap flex flex-col py-3">
           {LINKS.map((l) => (
             <a
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="flex min-h-[48px] items-center rounded-xl px-2 font-display text-[17px] text-ink hover:bg-band"
+              className="flex min-h-[48px] items-center border-b border-line px-1 font-display text-[18px] font-bold text-ink last:border-0"
             >
               {l.label}
             </a>
           ))}
-          <a href="#book" onClick={() => setOpen(false)} className="btn-primary mt-3 w-full">
-            Book your appointment
+          <a href="#book" onClick={() => setOpen(false)} className="btn-primary mt-4 w-full">
+            Book an appointment
           </a>
         </nav>
       </div>

@@ -99,11 +99,11 @@ export default function Appointments() {
             aria-pressed={status === s}
             onClick={() => setStatusFilter(s)}
             className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full border px-4 text-[14px] transition-colors ${
-              status === s ? 'border-clinic bg-clinic text-white' : 'border-line bg-white text-ink hover:border-clinic'
+              status === s ? 'border-ink bg-primary text-ink' : 'border-line bg-white text-ink hover:border-ink'
             }`}
           >
             {s === 'all' ? 'All' : STATUS_LABEL(s)}
-            <span className={`tnum rounded-full px-1.5 text-[12px] ${status === s ? 'bg-clinic-deep text-white' : 'bg-band text-ink-muted'}`}>{counts[s]}</span>
+            <span className={`tnum rounded-full px-1.5 text-[12px] ${status === s ? 'bg-ink text-page' : 'bg-band text-ink-muted'}`}>{counts[s]}</span>
           </button>
         ))}
       </div>
@@ -131,7 +131,7 @@ export default function Appointments() {
               <caption className="sr-only">Appointments</caption>
               <thead className="bg-band text-[13px] uppercase tracking-[0.08em] text-ink-muted">
                 <tr>
-                  <th scope="col" className="px-4 py-3 font-bold">Patient</th>
+                  <th scope="col" className="px-4 py-3 font-bold">Client</th>
                   <th scope="col" className="px-4 py-3 font-bold">Visit</th>
                   <th scope="col" className="px-4 py-3 font-bold">When</th>
                   <th scope="col" className="px-4 py-3 font-bold">Status</th>
@@ -142,7 +142,7 @@ export default function Appointments() {
                 {visible.map((r) => (
                   <tr key={r.id} className="align-top">
                     <td className="px-4 py-3.5">
-                      <button type="button" onClick={() => setOpenId(r.id)} className="text-left font-bold text-ink underline-offset-4 hover:text-clinic hover:underline">
+                      <button type="button" onClick={() => setOpenId(r.id)} className="text-left font-bold text-ink underline-offset-4 hover:text-accent hover:underline">
                         {r.full_name}
                       </button>
                       <p className="text-[14px] text-ink-muted">{r.email}</p>
@@ -151,7 +151,7 @@ export default function Appointments() {
                     </td>
                     <td className="px-4 py-3.5">{r.services?.name ?? 'Service removed'}</td>
                     <td className="tnum px-4 py-3.5">
-                      <p className={r.appointment_date === todayKey ? 'font-bold text-clinic' : ''}>
+                      <p className={r.appointment_date === todayKey ? 'font-bold text-accent' : ''}>
                         {r.appointment_date === todayKey ? 'Today' : formatDateKey(r.appointment_date, 'withYear')}
                       </p>
                       <p className="text-[14px] text-ink-muted">
@@ -176,7 +176,7 @@ export default function Appointments() {
               <li key={r.id} className="panel p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <button type="button" onClick={() => setOpenId(r.id)} className="min-h-[32px] text-left font-bold text-ink underline-offset-4 hover:text-clinic hover:underline">
+                    <button type="button" onClick={() => setOpenId(r.id)} className="min-h-[32px] text-left font-bold text-ink underline-offset-4 hover:text-accent hover:underline">
                       {r.full_name}
                     </button>
                     <p className="text-[15px] text-ink-muted">{r.services?.name ?? 'Service removed'}</p>
@@ -184,16 +184,16 @@ export default function Appointments() {
                   <StatusBadge status={r.status} />
                 </div>
                 <p className="tnum mt-3 text-[15px]">
-                  <span className={r.appointment_date === todayKey ? 'font-bold text-clinic' : 'font-bold'}>
+                  <span className={r.appointment_date === todayKey ? 'font-bold text-accent' : 'font-bold'}>
                     {r.appointment_date === todayKey ? 'Today' : formatDateKey(r.appointment_date, 'withYear')}
                   </span>{' '}
                   · {formatDbTime(r.start_time)} – {formatDbTime(r.end_time)}
                 </p>
                 <div className="mt-1 flex flex-wrap gap-x-4 text-[14px]">
-                  <a href={`mailto:${r.email}`} className="inline-flex min-h-[36px] items-center gap-1.5 break-all text-clinic">
+                  <a href={`mailto:${r.email}`} className="inline-flex min-h-[36px] items-center gap-1.5 break-all text-accent">
                     <Mail size={14} aria-hidden="true" /> {r.email}
                   </a>
-                  <a href={telHref(r.phone)} className="tnum inline-flex min-h-[36px] items-center gap-1.5 text-clinic">
+                  <a href={telHref(r.phone)} className="tnum inline-flex min-h-[36px] items-center gap-1.5 text-accent">
                     <Phone size={14} aria-hidden="true" /> {r.phone}
                   </a>
                 </div>
@@ -212,7 +212,7 @@ export default function Appointments() {
         title="Cancel this appointment?"
         description={
           cancelling
-            ? `${cancelling.full_name} · ${formatDateKey(cancelling.appointment_date)} at ${formatDbTime(cancelling.start_time)}. The time becomes free for other patients. Let the patient know yourself — no message is sent.`
+            ? `${cancelling.full_name} · ${formatDateKey(cancelling.appointment_date)} at ${formatDbTime(cancelling.start_time)}. The time becomes free for other clients. Let the client know yourself — no message is sent.`
             : ''
         }
         confirmLabel="Cancel appointment"
@@ -365,16 +365,16 @@ function DetailsDrawer({
           <div>
             <dt className="text-[13px] uppercase tracking-[0.08em] text-ink-muted">Contact</dt>
             <dd className="mt-1 space-y-1">
-              <a href={`mailto:${row.email}`} className="block break-all text-clinic hover:underline">
+              <a href={`mailto:${row.email}`} className="block break-all text-accent hover:underline">
                 {row.email}
               </a>
-              <a href={telHref(row.phone)} className="tnum block text-clinic hover:underline">
+              <a href={telHref(row.phone)} className="tnum block text-accent hover:underline">
                 {row.phone}
               </a>
             </dd>
           </div>
           <div>
-            <dt className="text-[13px] uppercase tracking-[0.08em] text-ink-muted">Message from the patient</dt>
+            <dt className="text-[13px] uppercase tracking-[0.08em] text-ink-muted">Message from the client</dt>
             <dd className="mt-1 whitespace-pre-wrap text-ink">{row.notes || <span className="text-ink-muted">None</span>}</dd>
           </div>
         </dl>
@@ -408,7 +408,7 @@ function DetailsDrawer({
 
         <div className="mt-6 space-y-5 border-t border-line pt-6">
           {error && (
-            <p role="alert" className="rounded-xl border border-danger/30 bg-danger-soft px-3.5 py-3 text-[15px] font-bold text-danger">
+            <p role="alert" className="rounded-md border border-danger/30 bg-danger-soft px-3.5 py-3 text-[15px] font-bold text-danger">
               {error}
             </p>
           )}
@@ -450,7 +450,7 @@ function DetailsDrawer({
       <ConfirmDialog
         open={confirmCancel}
         title="Cancel this appointment?"
-        description="The time becomes free for other patients. Let the patient know yourself — no message is sent."
+        description="The time becomes free for other clients. Let the client know yourself — no message is sent."
         confirmLabel="Cancel appointment"
         busy={saving}
         onClose={() => {

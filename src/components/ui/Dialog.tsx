@@ -47,14 +47,14 @@ export function Dialog({
       onClick={(e) => {
         if (e.target === ref.current) onClose()
       }}
-      className={`m-0 max-h-none max-w-none bg-transparent p-0 text-ink backdrop:bg-[#12263A]/45 ${
+      className={`m-0 max-h-none max-w-none bg-transparent p-0 text-ink backdrop:bg-[#1F2622]/50 ${
         drawer ? 'ml-auto h-full w-full sm:w-[440px]' : 'mx-auto my-auto w-[calc(100%-2rem)] max-w-md'
       }`}
     >
       {open && (
         <div
           className={`flex flex-col bg-white shadow-lift ${
-            drawer ? 'h-full animate-slidein' : 'max-h-[90vh] rounded-2xl animate-fade'
+            drawer ? 'h-full animate-slidein' : 'max-h-[90vh] rounded-md animate-fade'
           }`}
         >
           <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">

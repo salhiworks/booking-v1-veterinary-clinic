@@ -63,9 +63,9 @@ export default function Overview() {
       />
 
       {zoneHint && (
-        <p className="mb-6 rounded-xl border border-warn/30 bg-warn-soft px-4 py-3 text-[15px] text-ink">
+        <p className="mb-6 rounded-md border border-warn/30 bg-warn-soft px-4 py-3 text-[15px] text-ink">
           Your time zone is still the sample default (America/New_York).{' '}
-          <Link to="/admin/settings" className="font-bold text-clinic underline underline-offset-4">
+          <Link to="/admin/settings" className="font-bold text-accent underline underline-offset-4">
             Check it in Clinic settings
           </Link>
           .
@@ -96,7 +96,7 @@ export default function Overview() {
                 </Link>
               </div>
               {stats.pending.length === 0 ? (
-                <p className="mt-4 rounded-xl bg-band px-4 py-3 text-[15px] text-ink-muted">
+                <p className="mt-4 rounded-md bg-band px-4 py-3 text-[15px] text-ink-muted">
                   {rows.length === 0 ? 'No requests yet. Share your booking page link.' : 'You’re all caught up — no requests waiting.'}
                 </p>
               ) : (
@@ -124,7 +124,7 @@ export default function Overview() {
                 Today’s schedule
               </h2>
               {stats.today.length === 0 ? (
-                <p className="mt-4 rounded-xl bg-band px-4 py-3 text-[15px] text-ink-muted">No appointments today.</p>
+                <p className="mt-4 rounded-md bg-band px-4 py-3 text-[15px] text-ink-muted">No appointments today.</p>
               ) : (
                 <ol className="mt-3 divide-y divide-line">
                   {stats.today.map((r) => (
@@ -146,7 +146,7 @@ export default function Overview() {
             <div className="mt-8">
               <EmptyState
                 title="Your dashboard is ready."
-                body="When patients send a request from your website, it appears here as pending until you confirm it."
+                body="When clients send a request from your website, it appears here as pending until you confirm it."
               />
             </div>
           )}
@@ -160,12 +160,12 @@ function Metric({ label, value, accent = false, to }: { label: string; value: nu
   const body = (
     <>
       <span className="block text-[14px] text-ink-muted">{label}</span>
-      <span className={`tnum mt-2 block font-display text-[34px] font-medium leading-none ${accent ? 'text-clinic' : 'text-ink'}`}>{value}</span>
+      <span className={`tnum mt-2 block font-display text-[34px] font-medium leading-none ${accent ? 'text-accent' : 'text-ink'}`}>{value}</span>
     </>
   )
   return to ? (
     <li>
-    <Link to={to} className={`panel block p-5 transition-colors hover:border-clinic ${accent ? 'border-clinic/40 bg-clinic-tint/40' : ''}`}>
+    <Link to={to} className={`panel block p-5 transition-colors hover:border-ink ${accent ? 'border-ink/40 bg-primary-tint/50' : ''}`}>
       {body}
     </Link>
     </li>

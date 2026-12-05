@@ -1,20 +1,20 @@
 /**
- * Patient details, checked in the browser with the same rules the database
+ * Client details, checked in the browser with the same rules the database
  * trigger (private.check_appointment) applies — so mistakes show next to the
  * field instead of as a refused request.
  */
-export interface PatientDetails {
+export interface ClientDetails {
   full_name: string
   email: string
   phone: string
   notes: string
 }
 
-export type DetailErrors = Partial<Record<keyof PatientDetails, string>>
+export type DetailErrors = Partial<Record<keyof ClientDetails, string>>
 
 export const NOTES_MAX = 1000
 
-export function validateDetails(d: PatientDetails): DetailErrors {
+export function validateDetails(d: ClientDetails): DetailErrors {
   const e: DetailErrors = {}
   const name = d.full_name.trim()
   if (name.length < 2 || name.length > 100 || /[<>]|:\/\//.test(name)) e.full_name = 'Please enter your full name.'

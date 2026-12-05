@@ -71,17 +71,17 @@ export function DayStrip({
               disabled={none}
               aria-label={`${full.format(day)}${none ? ', fully booked' : `, ${free} free ${free === 1 ? 'time' : 'times'}`}`}
               onClick={() => onSelect(key)}
-              className={`flex min-h-[84px] w-[68px] shrink-0 snap-start flex-col items-center justify-center rounded-2xl border text-center transition-colors duration-150 ${
+              className={`flex min-h-[84px] w-[68px] shrink-0 snap-start flex-col items-center justify-center rounded-md border text-center transition-colors duration-150 ${
                 on
-                  ? 'border-clinic bg-clinic text-white'
+                  ? 'border-ink bg-primary text-ink ring-1 ring-ink'
                   : none
-                    ? 'cursor-not-allowed border-dashed border-line bg-transparent text-ink-soft'
-                    : 'border-line bg-white text-ink hover:border-clinic'
+                    ? 'cursor-not-allowed border-dashed border-ink/30 bg-transparent text-ink-soft'
+                    : 'border-ink/25 bg-white text-ink hover:border-ink'
               }`}
             >
-              <span className={`text-[13px] ${on ? 'text-white/85' : ''}`}>{wk.format(day)}</span>
-              <span className="tnum font-display text-[22px] font-medium leading-tight">{day.getDate()}</span>
-              <span className={`text-[12px] ${on ? 'text-white/85' : 'text-ink-muted'}`}>{none ? 'Full' : mo.format(day)}</span>
+              <span className={`text-[13px] ${on ? 'font-bold' : ''}`}>{wk.format(day)}</span>
+              <span className="tnum font-display text-[22px] font-bold leading-tight">{day.getDate()}</span>
+              <span className={`text-[12px] ${on ? 'text-ink' : 'text-ink-muted'}`}>{none ? 'Full' : mo.format(day)}</span>
             </button>
           )
         })}

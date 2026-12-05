@@ -1,4 +1,4 @@
-// The exact Booking V1 Dental Clinic schema (Full Setup SQL). Do not rename fields.
+// The exact Booking V1 clinic schema (Veterinary Clinic, clinic_settings) (Full Setup SQL). Do not rename fields.
 
 export type AppointmentStatus = 'pending' | 'confirmed' | 'cancelled' | 'completed'
 

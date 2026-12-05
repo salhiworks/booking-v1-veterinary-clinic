@@ -25,7 +25,7 @@ if (isSupabaseConfigured) {
   })
 } else {
   console.warn(
-    '[Dental Clinic] Supabase is not connected. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to .env.local, then restart the dev server.'
+    '[Veterinary Clinic] Supabase is not connected. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to .env.local, then restart the dev server.'
   )
   // Inert client: every call fails gracefully, so the page can show its setup message.
   client = createClient('https://placeholder.supabase.co', 'placeholder', {

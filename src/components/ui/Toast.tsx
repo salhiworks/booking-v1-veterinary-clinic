@@ -34,12 +34,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const item = (t: Toast) => (
     <div
       key={t.id}
-      className={`pointer-events-auto flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-[15px] shadow-lift animate-fade ${
-        t.kind === 'success' ? 'border-mint/50 bg-white text-ink' : 'border-danger/30 bg-danger-soft text-danger'
+      className={`pointer-events-auto flex w-full items-start gap-3 rounded-md border px-4 py-3 text-[15px] shadow-lift animate-fade ${
+        t.kind === 'success' ? 'border-accent/40 bg-white text-ink' : 'border-danger/30 bg-danger-soft text-danger'
       }`}
     >
       {t.kind === 'success' ? (
-        <CheckCircle2 size={19} aria-hidden="true" className="mt-0.5 shrink-0 text-mint-ink" />
+        <CheckCircle2 size={19} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
       ) : (
         <AlertCircle size={19} aria-hidden="true" className="mt-0.5 shrink-0" />
       )}

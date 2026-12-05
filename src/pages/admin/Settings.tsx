@@ -159,7 +159,7 @@ export default function Settings() {
               'booking_notice_hours',
               'Minimum notice (hours)',
               { type: 'number', inputMode: 'numeric', min: 0, max: 336, className: 'input tnum' },
-              'How far ahead a patient must request. For example 2 means no times in the next two hours.'
+              'How far ahead a client must request. For example 2 means no times in the next two hours.'
             )}
           </div>
 
@@ -170,7 +170,7 @@ export default function Settings() {
               <span className="font-bold text-ink">{form.time_zone}</span>
             </p>
             {form.time_zone === DEFAULT_TIME_ZONE && (
-              <p className="mb-3 rounded-xl border border-warn/30 bg-warn-soft px-3.5 py-2.5 text-[14px] text-ink">
+              <p className="mb-3 rounded-md border border-warn/30 bg-warn-soft px-3.5 py-2.5 text-[14px] text-ink">
                 This is the sample default. Check that it is your clinic’s time zone.
               </p>
             )}
@@ -222,7 +222,7 @@ export default function Settings() {
           </button>
           <div className="min-h-[24px]">
             {status?.kind === 'ok' && (
-              <p role="status" className="font-bold text-mint-ink">
+              <p role="status" className="font-bold text-accent">
                 {status.text}
               </p>
             )}

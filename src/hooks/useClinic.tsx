@@ -134,9 +134,9 @@ export function useClinic() {
   return ctx
 }
 
-/** Routine visits first (checkups and cleanings), then everything else in the owner's order. */
+/** Routine visits first (the wellness exam, then a new pet visit), then everything else in the owner's order. */
 export function sortServices(list: Service[]): Service[] {
-  const routine = (s: Service) => (/check-?up|exam|clean|hygien/i.test(s.name) ? 0 : 1)
+  const routine = (s: Service) => (/wellness/i.test(s.name) ? 0 : /new (pet|patient|client)|first visit/i.test(s.name) ? 1 : 2)
   return [...list].sort((a, b) => routine(a) - routine(b))
 }
 

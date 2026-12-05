@@ -7,7 +7,7 @@ import { ProtectedRoute } from '@/components/admin/ProtectedRoute'
 import { SetupBanner } from '@/components/SetupBanner'
 import Home from '@/pages/Home'
 
-// The dashboard loads only when someone opens /admin, so patients download less.
+// The dashboard loads only when someone opens /admin, so clients download less.
 const AdminLogin = lazy(() => import('@/pages/AdminLogin'))
 const AdminLayout = lazy(() => import('@/components/admin/AdminLayout').then((m) => ({ default: m.AdminLayout })))
 const Overview = lazy(() => import('@/pages/admin/Overview'))
@@ -20,7 +20,7 @@ const Settings = lazy(() => import('@/pages/admin/Settings'))
 function Loading() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center gap-3 text-ink-muted" role="status">
-      <Loader2 size={22} className="animate-spin text-clinic" aria-hidden="true" /> Loading…
+      <Loader2 size={22} className="animate-spin text-accent" aria-hidden="true" /> Loading…
     </div>
   )
 }

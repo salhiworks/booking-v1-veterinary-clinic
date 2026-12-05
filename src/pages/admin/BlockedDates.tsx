@@ -83,7 +83,7 @@ export default function BlockedDates() {
     <>
       <PageHeader
         title="Blocked dates"
-        description="Holidays, training days or closures. Patients can’t request a time on a blocked date. Existing appointments on that date are not cancelled automatically."
+        description="Holidays, training days or closures. Clients can’t request a time on a blocked date. Existing appointments on that date are not cancelled automatically."
       />
 
       <form onSubmit={add} noValidate className="panel mb-6 grid grid-cols-1 gap-4 p-4 sm:grid-cols-[200px_1fr_auto] sm:items-end sm:p-5">
@@ -126,7 +126,7 @@ export default function BlockedDates() {
       ) : error ? (
         <ErrorState message={error} onRetry={() => void load()} />
       ) : upcoming.length === 0 && past.length === 0 ? (
-        <EmptyState title="No blocked dates." body="Add a date above when the clinic is closed, so patients can’t request it." />
+        <EmptyState title="No blocked dates." body="Add a date above when the clinic is closed, so clients can’t request it." />
       ) : (
         <>
           <h2 className="mb-3 text-[18px]">Coming up</h2>

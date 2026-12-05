@@ -1,101 +1,86 @@
-import { ArrowRight } from 'lucide-react'
 import { useClinic } from '@/hooks/useClinic'
 import { useBookingIntent } from '@/hooks/useBookingIntent'
-import { imageForService } from '@/data/images'
 import { formatDuration, formatPrice } from '@/lib/time'
+import type { Service } from '@/types/database'
 
+/** A price shown honestly: a real amount, "No charge" for 0, or "Ask the clinic" when none is set. */
+function priceText(price: Service['price']): { text: string; amount: boolean } {
+  if (price === null || price === undefined || (price as unknown) === '') return { text: 'Ask the clinic', amount: false }
+  if (Number(price) === 0) return { text: 'No charge', amount: false }
+  const p = formatPrice(price)
+  return p ? { text: p, amount: true } : { text: 'Ask the clinic', amount: false }
+}
+
+/** The services as a printed price notice: name, dotted leader, length and price, then a Book button. */
 export function Services() {
   const { setup, services } = useClinic()
   const { requestBooking } = useBookingIntent()
 
   return (
-    <section id="services" aria-labelledby="services-title" className="scroll-mt-28 border-t border-line bg-white">
-      <div className="wrap py-16 sm:py-20 lg:py-24">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+    <section id="services" aria-labelledby="services-title" className="scroll-mt-32">
+      <div className="wrap pb-16 pt-16 sm:pb-20 lg:pb-24 lg:pt-28">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end lg:gap-8">
           <div className="lg:col-span-7">
             <p className="eyebrow">Services</p>
-            <h2 id="services-title" className="mt-3 text-[32px] sm:text-[40px]">
-              Visits and treatments
+            <h2 id="services-title" className="mt-3 text-[34px] sm:text-[44px]">
+              Visits and prices
             </h2>
           </div>
-          <p className="text-[17px] text-ink-muted lg:col-span-5">
-            Every visit shows its length and price before you book. Not sure which one you need? Choose a checkup
-            or a consultation and we’ll take it from there.
+          <p className="max-w-[34rem] text-[17px] text-ink-muted lg:col-span-5">
+            Every visit lists its length and price before you book. Not sure which one fits? Choose a routine visit
+            and ask at the appointment.
           </p>
         </div>
 
-        {setup === 'loading' ? (
-          <ul className="mt-12 grid grid-cols-1 gap-x-12 lg:grid-cols-2" aria-label="Loading services">
-            {Array.from({ length: 6 }, (_, i) => (
-              <li key={i} className="flex gap-5 border-t border-line py-6">
-                <div className="skeleton h-[76px] w-[76px] shrink-0 rounded-2xl" />
-                <div className="flex-1 space-y-2.5 pt-1">
-                  <div className="skeleton h-5 w-1/2" />
-                  <div className="skeleton h-4 w-full" />
-                  <div className="skeleton h-4 w-1/3" />
-                </div>
-              </li>
-            ))}
-          </ul>
-        ) : setup !== 'ready' && !services.length ? (
-          <p className="mt-12 rounded-2xl bg-band px-6 py-5 text-ink-muted">
-            Our list of services will appear here soon. In the meantime, please call us to book.
-          </p>
-        ) : services.length === 0 ? (
-          <p className="mt-12 rounded-2xl bg-band px-6 py-5 text-ink-muted">
-            No services are open for online booking right now. Please call us and we’ll help you find a time.
-          </p>
-        ) : (
-          <ol className="mt-12 grid grid-cols-1 gap-x-12 lg:grid-cols-2">
-            {services.map((s, i) => {
-              const img = imageForService(s.name)
-              const price = formatPrice(s.price)
-              return (
-                <li key={s.id} className="group flex gap-4 border-t border-line py-6 sm:gap-5">
-                  <img
-                    src={img.src}
-                    alt=""
-                    width={152}
-                    height={152}
-                    loading="lazy"
-                    className="h-[68px] w-[68px] shrink-0 rounded-2xl object-cover sm:h-[76px] sm:w-[76px]"
-                  />
-                  <div className="min-w-0 flex-1">
+        <div className="mt-10 border-y-2 border-ink">
+          {setup === 'loading' ? (
+            <ul className="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-14" aria-label="Loading services">
+              {Array.from({ length: 6 }, (_, i) => (
+                <li key={i} className="border-t border-line py-6 first:border-t-0 lg:[&:nth-child(2)]:border-t-0">
+                  <div className="skeleton h-6 w-3/4" />
+                  <div className="skeleton mt-3 h-4 w-1/2" />
+                </li>
+              ))}
+            </ul>
+          ) : setup !== 'ready' && !services.length ? (
+            <p className="py-6 text-ink-muted">The list of visits will appear here soon. In the meantime, please call the clinic to book.</p>
+          ) : services.length === 0 ? (
+            <p className="py-6 text-ink-muted">No visits are open for online booking right now. Please call the clinic and we’ll help you find a time.</p>
+          ) : (
+            <ul className="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-14">
+              {services.map((s) => {
+                const price = priceText(s.price)
+                return (
+                  <li key={s.id} className="border-t border-line py-6 first:border-t-0 lg:[&:nth-child(2)]:border-t-0">
                     <div className="flex items-baseline gap-3">
-                      <span className="tnum font-display text-[13px] text-mint-ink" aria-hidden="true">
-                        {String(i + 1).padStart(2, '0')}
+                      <h3 className="min-w-0 text-[20px] font-bold tracking-[-0.015em] sm:text-[22px]">{s.name}</h3>
+                      <span aria-hidden="true" className="min-w-[1.25rem] flex-1 translate-y-[-0.3em] border-b-2 border-dotted border-ink/30" />
+                      <span className="tnum shrink-0 whitespace-nowrap text-[15px] text-ink-muted">{formatDuration(s.duration_minutes)}</span>
+                      <span
+                        className={`tnum shrink-0 whitespace-nowrap text-right ${
+                          price.amount ? 'min-w-[3.75rem] text-[20px] font-bold sm:text-[22px]' : 'text-[15px] font-semibold'
+                        }`}
+                      >
+                        {price.text}
                       </span>
-                      <h3 className="text-[19px] sm:text-[20px]">{s.name}</h3>
                     </div>
-                    {s.description && <p className="mt-1.5 text-[16px] leading-relaxed text-ink-muted">{s.description}</p>}
-                    <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                      <p className="tnum text-[15px] text-ink">
-                        {formatDuration(s.duration_minutes)}
-                        {price && (
-                          <>
-                            <span className="mx-2 text-line" aria-hidden="true">
-                              |
-                            </span>
-                            <span className="font-bold">{price}</span>
-                          </>
-                        )}
-                      </p>
+                    <div className="mt-2 flex items-start justify-between gap-5">
+                      <p className="max-w-[36ch] text-[15px] leading-relaxed text-ink-muted sm:text-[16px]">{s.description}</p>
                       <button
                         type="button"
                         onClick={() => requestBooking({ serviceId: s.id })}
-                        className="btn-quiet -mr-3 min-h-[44px]"
+                        className="btn-secondary min-h-[44px] shrink-0 px-4"
                         aria-label={`Book ${s.name}`}
                       >
                         Book
-                        <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
                       </button>
                     </div>
-                  </div>
-                </li>
-              )
-            })}
-          </ol>
-        )}
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+        </div>
       </div>
     </section>
   )

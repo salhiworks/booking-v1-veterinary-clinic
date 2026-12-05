@@ -13,20 +13,27 @@
     line-height: 1.6;
   }
   h1, h2, h3, h4 {
-    @apply font-display font-medium tracking-tight text-ink;
-    line-height: 1.15;
+    @apply font-display font-bold text-ink;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    text-wrap: balance;
   }
   /* One clear focus style everywhere: never removed without a replacement. */
   :focus-visible {
-    outline: 3px solid #1B5E8C;
+    outline: 3px solid #2E4A3B;
     outline-offset: 2px;
-    border-radius: 6px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible,
+  .on-primary :focus-visible {
+    outline-color: #1F2622;
   }
   .on-dark :focus-visible {
-    outline-color: #7FD1B9;
+    outline-color: #E3A21A;
   }
   ::selection {
-    background: #DDF3EC;
+    background: #F6E5B8;
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -42,30 +49,36 @@
   .wrap {
     @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8;
   }
+  /* A small printed label, like the heading strip on a notice. */
   .eyebrow {
-    @apply font-display text-[13px] font-medium uppercase tracking-[0.14em] text-clinic;
+    @apply font-sans text-[13px] font-bold uppercase tracking-[0.14em] text-accent;
   }
-  /* Atkinson Hyperlegible slashes its zero; prices, times and dates read calmer in Lexend. */
+  /* Public Sans has a plain zero; tabular figures keep prices and times in line. */
   .tnum {
-    font-family: Lexend, system-ui, sans-serif;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.005em;
+    font-variant-numeric: tabular-nums lining-nums;
   }
 
   .btn {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 font-display text-[15px] font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-5 font-sans text-[15px] font-bold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
   }
+  /* Marigold with ink text — never white on marigold. */
   .btn-primary {
-    @apply btn bg-clinic text-white hover:bg-clinic-dark;
+    @apply btn border border-ink/80 bg-primary text-ink hover:bg-primary-dark;
+  }
+  .btn-ink {
+    @apply btn bg-ink text-page hover:bg-accent-dark;
   }
   .btn-secondary {
-    @apply btn border border-line bg-white text-ink hover:border-clinic hover:text-clinic;
+    @apply btn border border-ink/30 bg-paper text-ink hover:border-ink;
   }
   .btn-quiet {
-    @apply btn px-3 text-clinic hover:bg-clinic-tint;
+    @apply btn px-3 text-accent hover:bg-band;
   }
   .btn-danger {
     @apply btn bg-danger text-white hover:bg-[#8a1f1f];
+  }
+  .link {
+    @apply font-bold text-accent underline decoration-accent/40 underline-offset-4 transition-colors duration-150 hover:decoration-accent;
   }
 
   .field-label {
@@ -78,16 +91,16 @@
     @apply mt-1.5 text-[14px] font-bold leading-snug text-danger;
   }
   .input {
-    @apply block min-h-[44px] w-full rounded-xl border border-[#B9CCDA] bg-white px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-soft transition-colors focus:border-clinic focus-visible:outline-offset-0;
+    @apply block min-h-[44px] w-full rounded-md border border-ink/35 bg-white px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-soft transition-colors focus:border-accent focus-visible:outline-offset-0;
   }
   .input[aria-invalid='true'] {
     @apply border-danger;
   }
 
   .panel {
-    @apply rounded-2xl border border-line bg-white;
+    @apply rounded-md border border-line bg-white;
   }
   .skeleton {
-    @apply animate-pulse rounded-lg bg-[#E4EDF3];
+    @apply animate-pulse rounded bg-[#E6DECD];
   }
 }

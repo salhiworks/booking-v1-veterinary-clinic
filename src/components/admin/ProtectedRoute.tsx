@@ -10,7 +10,7 @@ export function ProtectedRoute({ children }: { children: ReactNode }) {
   if (loading) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-page text-ink-muted" role="status">
-        <Loader2 size={26} className="animate-spin text-clinic" aria-hidden="true" />
+        <Loader2 size={26} className="animate-spin text-accent" aria-hidden="true" />
         <p>Checking access…</p>
       </div>
     )

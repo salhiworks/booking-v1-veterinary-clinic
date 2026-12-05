@@ -73,7 +73,7 @@ export default function Services() {
       ) : rows.length === 0 ? (
         <EmptyState
           title="No services yet."
-          body="Add your first service so patients can book it."
+          body="Add your first service so clients can book it."
           action={
             <button type="button" className="btn-primary" onClick={() => setDraft({ ...NEW })}>
               <Plus size={17} aria-hidden="true" /> Add service
@@ -89,7 +89,7 @@ export default function Services() {
                   <p className={`font-display text-[17px] font-medium ${s.is_active ? 'text-ink' : 'text-ink-muted'}`}>{s.name}</p>
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-[12px] font-bold ${
-                      s.is_active ? 'bg-mint-soft text-mint-ink' : 'bg-[#EEF1F4] text-ink-muted'
+                      s.is_active ? 'bg-accent-soft text-accent' : 'bg-band text-ink-muted'
                     }`}
                   >
                     {s.is_active ? 'Active' : 'Inactive'}
@@ -243,7 +243,7 @@ function ServiceEditor({
     >
       <form id="service-form" onSubmit={submit} noValidate className="space-y-5">
         {formError && (
-          <p role="alert" className="rounded-xl border border-danger/30 bg-danger-soft px-3.5 py-3 text-[15px] font-bold text-danger">
+          <p role="alert" className="rounded-md border border-danger/30 bg-danger-soft px-3.5 py-3 text-[15px] font-bold text-danger">
             {formError}
           </p>
         )}
@@ -305,11 +305,11 @@ function ServiceEditor({
         <label className="flex min-h-[44px] cursor-pointer items-center gap-3">
           <input
             type="checkbox"
-            className="h-5 w-5 rounded border-[#B9CCDA] accent-[#1B5E8C]"
+            className="h-5 w-5 rounded border-ink/35 accent-[#2E4A3B]"
             checked={d.is_active}
             onChange={(e) => setD({ ...d, is_active: e.target.checked })}
           />
-          <span className="text-[15px] font-bold">Active — patients can book it online</span>
+          <span className="text-[15px] font-bold">Active — clients can book it online</span>
         </label>
       </form>
     </Dialog>

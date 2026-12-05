@@ -5,7 +5,7 @@ import { isSupabaseConfigured } from '@/lib/supabase'
 export function SetupBanner() {
   if (isSupabaseConfigured || import.meta.env.PROD) return null
   return (
-    <div role="note" className="fixed bottom-4 right-4 z-[80] max-w-sm rounded-2xl border border-warn/30 bg-white p-5 shadow-lift">
+    <div role="note" className="fixed bottom-4 right-4 z-[80] max-w-sm rounded-md border border-warn/30 bg-white p-5 shadow-lift">
       <div className="flex items-start gap-3">
         <AlertTriangle size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-warn" />
         <div className="text-[14px]">

@@ -7,42 +7,21 @@
  */
 export const images = {
   hero: {
-    src: '/images/hero-consultation-1600.webp',
-    srcSet: '/images/hero-consultation-900.webp 900w, /images/hero-consultation-1600.webp 1600w',
-    alt: 'A dentist chatting with a smiling patient who sits relaxed in a treatment chair',
+    /** Wide crop (about 16:7) for tablets and desktops. */
+    src: '/images/hero-checkup-1600.webp',
+    srcSet: '/images/hero-checkup-900.webp 900w, /images/hero-checkup-1600.webp 1600w',
+    /** Taller crop for phones, where the notice block sits under the photo. */
+    phoneSrc: '/images/hero-checkup-phone-900.webp',
+    alt: 'Gloved hands gently checking the mouth of a calm black-and-tan dachshund on an exam table',
   },
-  room: {
-    src: '/images/room-bright-1400.webp',
-    srcSet: '/images/room-bright-800.webp 800w, /images/room-bright-1400.webp 1400w',
-    alt: 'A bright, quiet treatment room with a dental chair, wooden floor and white cabinets',
+  waitingDog: {
+    src: '/images/waiting-dog-900.webp',
+    srcSet: '/images/waiting-dog-480.webp 480w, /images/waiting-dog-900.webp 900w',
+    alt: 'A white dog on a leash standing beside its owner, waiting calmly',
   },
-}
-
-export interface ServiceImage {
-  src: string
-  alt: string
-}
-
-const SERVICE_IMAGES: Record<string, ServiceImage> = {
-  checkup: { src: '/images/service-checkup.webp', alt: 'A dentist reviewing dental scans on a light panel' },
-  cleaning: { src: '/images/service-cleaning.webp', alt: 'A modern, sunlit treatment room' },
-  whitening: { src: '/images/service-whitening.webp', alt: 'A woman in glasses smiling naturally' },
-  filling: { src: '/images/service-filling.webp', alt: 'A treatment room with a blue dental chair' },
-  emergency: { src: '/images/service-emergency.webp', alt: 'A white dental chair beside a bright window' },
-  cosmetic: { src: '/images/service-cosmetic.webp', alt: 'A dentist explaining treatment options on a model' },
-}
-
-const KEYWORDS: Array<[RegExp, keyof typeof SERVICE_IMAGES]> = [
-  [/emergenc|urgent|pain/i, 'emergency'],
-  [/whiten|bleach|bright/i, 'whitening'],
-  [/cosmetic|veneer|smile|aligner|invisalign|implant|crown/i, 'cosmetic'],
-  [/fill|restor|cavity|root|extract/i, 'filling'],
-  [/clean|hygien|polish|scale/i, 'cleaning'],
-  [/check|exam|x-?ray|consult/i, 'checkup'],
-]
-
-/** A photo for any service the owner adds, matched by its name. */
-export function imageForService(name: string): ServiceImage {
-  const hit = KEYWORDS.find(([re]) => re.test(name))
-  return SERVICE_IMAGES[hit ? hit[1] : 'checkup']
+  lapCat: {
+    src: '/images/lap-cat-900.webp',
+    srcSet: '/images/lap-cat-480.webp 480w, /images/lap-cat-900.webp 900w',
+    alt: 'A silver tabby cat resting in its owner’s arms on a white chair',
+  },
 }

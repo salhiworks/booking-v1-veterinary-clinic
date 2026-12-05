@@ -3,7 +3,7 @@ import type { SetupState } from '@/hooks/useClinic'
 import { telHref } from '@/lib/links'
 
 /**
- * What the booking section says when it cannot take requests. Patients get one plain
+ * What the booking section says when it cannot take requests. Clients get one plain
  * sentence; the site owner gets the exact next step.
  */
 const COPY: Partial<Record<SetupState, { title: string; owner: string }>> = {
@@ -26,7 +26,7 @@ export function SetupNotice({ state, phone, onRetry }: { state: SetupState; phon
   const copy = COPY[state]
   if (!copy) {
     return (
-      <div role="alert" className="panel mt-10 p-6 sm:p-8">
+      <div role="alert" className="mt-10 border border-ink bg-paper p-6 sm:p-8">
         <p className="text-[18px] font-bold text-ink">We couldn’t load the booking form.</p>
         <p className="mt-2 text-ink-muted">Please check your connection and try again.</p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row">
@@ -43,18 +43,18 @@ export function SetupNotice({ state, phone, onRetry }: { state: SetupState; phon
     )
   }
   return (
-    <div role="status" className="panel mt-10 p-6 sm:p-8">
+    <div role="status" className="mt-10 border border-ink bg-paper p-6 sm:p-8">
       <p className="text-[19px] font-bold text-ink">{copy.title}</p>
       {phone && (
         <p className="mt-2 text-ink-muted">
           To book now, please call{' '}
-          <a href={telHref(phone)} className="tnum font-bold text-clinic hover:underline">
+          <a href={telHref(phone)} className="tnum link">
             {phone}
           </a>
           .
         </p>
       )}
-      <div className="mt-6 flex gap-3 rounded-xl border border-warn/25 bg-warn-soft p-4 text-[15px] text-ink">
+      <div className="mt-6 flex gap-3 rounded-md border border-warn/25 bg-warn-soft p-4 text-[15px] text-ink">
         <Wrench size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-warn" />
         <p>
           <span className="font-bold">For the site owner: </span>
