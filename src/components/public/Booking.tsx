@@ -22,6 +22,13 @@ const STEPS: { n: 1 | 2 | 3; label: string }[] = [
   { n: 3, label: 'Details' },
 ]
 
+/** On phones the current step gets the wider column so its label fits at 320 px. */
+const STEP_COLS: Record<1 | 2 | 3, string> = {
+  1: 'grid-cols-[3fr_1fr_1fr]',
+  2: 'grid-cols-[1fr_3fr_1fr]',
+  3: 'grid-cols-[1fr_1fr_3fr]',
+}
+
 const EMPTY: ClientDetails = { full_name: '', email: '', phone: '', notes: '' }
 
 interface Receipt {
@@ -242,7 +249,7 @@ export function Booking() {
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="min-w-0 border border-ink bg-paper p-5 sm:p-8 lg:col-span-8">
               {step !== 'done' && (
-                <ol className="mb-8 grid grid-cols-3 gap-2" aria-label="Booking steps">
+                <ol className={`mb-8 grid gap-2 sm:grid-cols-3 ${STEP_COLS[step]}`} aria-label="Booking steps">
                   {STEPS.map(({ n, label }) => {
                     const current = step === n
                     const complete = typeof step === 'number' && n < step
@@ -631,7 +638,7 @@ function TimeGrid({
                     type="button"
                     aria-pressed={on}
                     onClick={() => onSelect(m)}
-                    className={`tnum min-h-[48px] rounded-md border text-[16px] transition-colors duration-150 ${
+                    className={`tnum min-h-[48px] whitespace-nowrap rounded-md border px-1 text-[14px] transition-colors duration-150 min-[360px]:text-[16px] ${
                       on ? 'border-ink bg-primary font-bold text-ink ring-1 ring-ink' : 'border-ink/25 bg-white text-ink hover:border-ink'
                     }`}
                   >
