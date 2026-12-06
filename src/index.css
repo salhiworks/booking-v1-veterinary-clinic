@@ -92,6 +92,9 @@
   }
   .input {
     @apply block min-h-[44px] w-full rounded-md border border-ink/60 bg-white px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-soft transition-colors focus:border-accent focus-visible:outline-offset-0;
+    /* A focused field (for example the first error) and its label never hide under the sticky header. */
+    scroll-margin-top: 9.5rem;
+    scroll-margin-bottom: 1.5rem;
   }
   .input[aria-invalid='true'] {
     @apply border-danger;
