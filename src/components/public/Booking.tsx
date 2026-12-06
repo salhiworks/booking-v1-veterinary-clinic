@@ -162,7 +162,14 @@ export function Booking() {
     setErrors(found)
     const firstBad = (['full_name', 'email', 'phone', 'notes'] as const).find((k) => found[k])
     if (firstBad) {
-      document.getElementById(`bk-${firstBad}`)?.focus()
+      // Scroll first (scroll-margin keeps the field and its label below the sticky header), then
+      // focus without a second scroll: a focus-driven smooth scroll would ignore scroll-margin.
+      const field = document.getElementById(`bk-${firstBad}`)
+      if (field) {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        field.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' })
+        field.focus({ preventScroll: true })
+      }
       return
     }
     setSubmitting(true)
