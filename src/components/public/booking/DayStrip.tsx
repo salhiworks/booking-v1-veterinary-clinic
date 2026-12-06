@@ -26,11 +26,21 @@ export function DayStrip({
 }) {
   const scroller = useRef<HTMLDivElement>(null)
 
-  // Keep the chosen day in view (for example after "Request this time" in the hero).
+  // Keep the chosen day in view by scrolling the strip sideways only. Never scroll the page:
+  // that would interrupt the scroll that brings the booking step into view.
   useEffect(() => {
-    if (!selected) return
-    const el = scroller.current?.querySelector<HTMLElement>(`[data-day="${selected}"]`)
-    el?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    const strip = scroller.current
+    if (!selected || !strip) return
+    const el = strip.querySelector<HTMLElement>(`[data-day="${selected}"]`)
+    if (!el) return
+    const s = strip.getBoundingClientRect()
+    const r = el.getBoundingClientRect()
+    let left: number | null = null
+    if (r.left < s.left) left = strip.scrollLeft - (s.left - r.left) - 4
+    else if (r.right > s.right) left = strip.scrollLeft + (r.right - s.right) + 4
+    if (left === null) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    strip.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' })
   }, [selected])
 
   const nudge = (dir: 1 | -1) => {
@@ -76,7 +86,7 @@ export function DayStrip({
                   ? 'border-ink bg-primary text-ink ring-1 ring-ink'
                   : none
                     ? 'cursor-not-allowed border-dashed border-ink/30 bg-transparent text-ink-soft'
-                    : 'border-ink/25 bg-white text-ink hover:border-ink'
+                    : 'border-ink/55 bg-white text-ink hover:border-ink'
               }`}
             >
               <span className={`text-[13px] ${on ? 'font-bold' : ''}`}>{wk.format(day)}</span>

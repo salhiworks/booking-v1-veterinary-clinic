@@ -58,8 +58,8 @@ export function Booking() {
   const headingRef = useRef<HTMLHeadingElement>(null)
   const moveFocus = useRef(false)
   const cardRef = useRef<HTMLDivElement>(null)
-  /** True when the step change came from a "Book" intent, which already scrolls #book into view. */
-  const intentScroll = useRef(false)
+  const sectionRef = useRef<HTMLElement>(null)
+  const titleRef = useRef<HTMLHeadingElement>(null)
 
   const service = services.find((s) => s.id === serviceId) ?? null
 
@@ -106,15 +106,21 @@ export function Booking() {
     setNotice(null)
     setReceipt(null)
     if (intent.serviceId && services.some((s) => s.id === intent.serviceId)) {
+      const next = intent.startMinutes !== undefined ? 3 : 2
       setServiceId(intent.serviceId)
       setDay(intent.date ?? null)
       setStartMin(intent.startMinutes ?? null)
-      setStep(intent.startMinutes !== undefined ? 3 : 2)
+      if (next !== step) {
+        moveFocus.current = true
+        setStep(next)
+      } else {
+        requestAnimationFrame(() => revealStep(cardRef.current, headingRef.current))
+      }
     } else {
-      setStep(serviceId ? step : 1)
+      // "Book an appointment" (no visit chosen yet): go to the booking section and its heading.
+      if (!serviceId || step === 'done') setStep(1)
+      requestAnimationFrame(() => revealStep(sectionRef.current, titleRef.current))
     }
-    moveFocus.current = true
-    intentScroll.current = true
     // Only react to a new request.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [intent?.nonce])
@@ -125,25 +131,12 @@ export function Booking() {
   useEffect(() => {
     if (moveFocus.current) {
       moveFocus.current = false
-      const card = cardRef.current
-      const heading = headingRef.current
-      const scrolled = intentScroll.current
-      intentScroll.current = false
-      if (card && heading && !scrolled) {
-        const top = heading.getBoundingClientRect().top
-        const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0
-        if (top < headerBottom + 8 || top > window.innerHeight * 0.6) {
-          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-          card.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' })
-        }
-      }
-      heading?.focus({ preventScroll: true })
+      revealStep(cardRef.current, headingRef.current)
     }
   }, [step])
 
   const go = (s: Step) => {
     moveFocus.current = true
-    intentScroll.current = false
     setStep(s)
   }
 
@@ -226,19 +219,18 @@ export function Booking() {
   const price = service ? formatPrice(service.price) : null
 
   return (
-    <section id="book" aria-labelledby="book-title" className="scroll-mt-28">
+    <section ref={sectionRef} id="book" aria-labelledby="book-title" className="scroll-mt-28">
       <div className="wrap py-16 sm:py-20 lg:py-24">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
           <div className="lg:col-span-7">
             <p className="eyebrow">Request a visit</p>
-            <h2 id="book-title" className="mt-3 text-[34px] sm:text-[44px]">
+            <h2 ref={titleRef} id="book-title" tabIndex={-1} className="mt-3 text-[34px] outline-none sm:text-[44px]">
               Book an appointment
             </h2>
             <p className="mt-4 max-w-[36rem] text-[17px] text-ink-muted">
               Three short steps. Your request stays pending until the clinic confirms it.
             </p>
           </div>
-          <EmergencyLine phone={clinicPhone} className="hidden lg:col-span-5 lg:block" />
         </div>
 
         {setup === 'loading' ? (
@@ -333,7 +325,7 @@ export function Booking() {
                             aria-pressed={on}
                             onClick={() => chooseService(s.id)}
                             className={`flex min-h-[84px] items-start justify-between gap-3 rounded-md border p-4 text-left transition-colors duration-150 ${
-                              on ? 'border-ink bg-primary ring-1 ring-ink' : 'border-ink/25 bg-white hover:border-ink'
+                              on ? 'border-ink bg-primary ring-1 ring-ink' : 'border-ink/55 bg-white hover:border-ink'
                             }`}
                           >
                             <span>
@@ -346,7 +338,7 @@ export function Booking() {
                             <span
                               aria-hidden="true"
                               className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded border ${
-                                on ? 'border-ink bg-ink text-primary' : 'border-ink/40 bg-white'
+                                on ? 'border-ink bg-ink text-primary' : 'border-ink/60 bg-white'
                               }`}
                             >
                               {on && <Check size={14} strokeWidth={3} />}
@@ -545,6 +537,7 @@ export function Booking() {
 
             <aside className="hidden lg:col-span-4 lg:block" aria-label="Your appointment">
               <div className="sticky top-36">
+                {step !== 'done' && <EmergencyLine phone={clinicPhone} className="mb-6" />}
                 {step === 'done' && receipt ? (
                   <Summary
                     service={receipt.service}
@@ -573,6 +566,22 @@ export function Booking() {
 }
 
 /** The one-line "Not for emergencies" note: shown before a request is sent and on the request-received screen. */
+/**
+ * Scroll `container` to the top of the view (below the sticky header) when `target` is not
+ * comfortably visible, then focus `target` without a second scroll. Used only after user actions.
+ */
+function revealStep(container: HTMLElement | null, target: HTMLElement | null) {
+  if (container && target) {
+    const top = target.getBoundingClientRect().top
+    const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0
+    if (top < headerBottom + 8 || top > window.innerHeight * 0.6) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      container.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' })
+    }
+  }
+  target?.focus({ preventScroll: true })
+}
+
 function EmergencyLine({ phone, className = '' }: { phone: string; className?: string }) {
   return (
     <p className={`border-l-4 border-primary py-1 pl-4 text-[15px] leading-relaxed text-ink ${className}`}>
@@ -667,7 +676,7 @@ function TimeGrid({
                     aria-pressed={on}
                     onClick={() => onSelect(m)}
                     className={`tnum min-h-[48px] whitespace-nowrap rounded-md border px-1 text-[14px] transition-colors duration-150 min-[360px]:text-[16px] ${
-                      on ? 'border-ink bg-primary font-bold text-ink ring-1 ring-ink' : 'border-ink/25 bg-white text-ink hover:border-ink'
+                      on ? 'border-ink bg-primary font-bold text-ink ring-1 ring-ink' : 'border-ink/55 bg-white text-ink hover:border-ink'
                     }`}
                   >
                     {s.label}
